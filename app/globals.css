@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Colors */
+  --background: #f5f0eb;
+  --foreground: #1a1a1a;
+
+  --ink-black: #1a1a1a;
+  --cotton-white: #f5f0eb;
+  --marginalia: #9b9590;
+  --editorial-red: #c23b22;
+
+  --rule-light: rgba(26, 26, 26, 0.12);
+  --rule-heavy: rgba(26, 26, 26, 0.25);
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-ink-black: var(--ink-black);
+  --color-cotton-white: var(--cotton-white);
+  --color-marginalia: var(--marginalia);
+  --color-editorial-red: var(--editorial-red);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Utility Classes */
+.font-mono-data {
+  font-family: var(--font-mono), monospace;
+}
+
+.text-marginalia {
+  color: var(--marginalia);
+}
+
+.text-ink-black {
+  color: var(--ink-black);
+}
+
+.bg-cotton-white {
+  background-color: var(--cotton-white);
+}
+
+.bg-editorial-red {
+  background-color: var(--editorial-red);
+}
+
+.border-rule {
+  border-color: var(--rule-light);
 }

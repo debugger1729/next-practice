@@ -1,0 +1,88 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🗺️  JWT AUTH ROADMAP — NEXT.JS + MONGODB
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ DONE
+───────
+- Register API  → httpOnly cookie mein access_token save
+- Login API     → httpOnly cookie mein access_token save
+- Login success → /admin/dashboard redirect
+- JWT utility   → lib/jwt.ts (signAccessToken, verifyAccessToken)
+- Validators    → lib/validators/auth.ts (registerSchema, loginSchema)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 1 — MIDDLEWARE (Route Protection)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File    : middleware.ts (root — next.config.ts ke saath)
+Concept : /admin routes bina login ke na khulein
+Test    : Cookie delete karo → /admin/dashboard URL mein likho
+          → /login pe redirect hona chahiye ✅
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 2 — PROTECTED API /api/auth/me
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File    : app/api/auth/me/route.ts
+Concept : Cookie se token lo → verify karo → user return karo
+Test    : Login → GET /api/auth/me → user data aaye ✅
+          Cookie delete → GET /api/auth/me → 401 aaye ✅
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 3 — FRONTEND PROTECTED CALL (Dashboard)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File    : app/(admin)/admin/dashboard/page.tsx
+Concept : /api/auth/me call karo → naam dashboard pe dikaho
+Test    : Login → dashboard → "Welcome back, [naam]" dikhe ✅
+          Network tab → /api/auth/me → 200 aaye ✅
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 4 — LOGOUT API
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File    : app/api/auth/logout/route.ts
+Concept : Server se cookie delete karo
+Test    : POST /api/auth/logout → cookie delete ho ✅
+          GET /api/auth/me → 401 aaye ✅
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 5 — LOGOUT BUTTON (Layout)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File    : app/(admin)/layout.tsx → handleLogout update
+Concept : Button click → logout API → /login redirect
+Test    : Logout click → /login redirect ✅
+          Back button → dashboard nahi khule ✅
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 6 — AUTO LOGOUT (401 Handler)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File    : lib/api/client.ts (axios instance)
+Concept : Koi bhi API 401 de → auto logout → /login
+Test    : Cookie value corrupt karo → refresh karo
+          → automatically /login pe aaye ✅
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 7 — REFRESH TOKEN (Advanced)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Files   : app/api/auth/refresh/route.ts
+          models/User.ts → refreshToken field
+          lib/jwt.ts → signRefreshToken, verifyRefreshToken
+Concept : Access token expire (15min) → refresh token se
+          silently naya lo → user ko pata na chale
+Test    : 15 min baad bhi logged in raho ✅
+          Refresh bhi expire → /login ✅
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+QUICK REFERENCE — FILE MAP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+middleware.ts                         → Step 1
+app/api/auth/me/route.ts              → Step 2
+app/(admin)/admin/dashboard/page.tsx  → Step 3
+app/api/auth/logout/route.ts          → Step 4
+app/(admin)/layout.tsx                → Step 5
+lib/api/client.ts                     → Step 6
+app/api/auth/refresh/route.ts         → Step 7
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RULE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Ek step karo → test karo → agli step pe jao 🎯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
